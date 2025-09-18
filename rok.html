@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <div class="timer"></div>
+    </div>
+    <script>
+        let a = 10;
+        let b = 15;
+        document.write(a + b);
+        let data = parseInt(prompt("Podaj Rok Urodzenia"));
+        if(!data){
+            console.log("brak danych");
+        }
+        let nowDate = new Date();
+        let thisYear = nowDate.getFullYear();
+        console.log(thisYear - data)
+        let day = nowDate.getDay();
+        let month = nowDate.getMonth();
+        let year = nowDate.getFullYear();
+        let hours = nowDate.getHours();
+        let minutes = nowDate.getMinutes();
+        if(minutes < 10){
+            minutes = "0" + minutes;
+        }
+        if(hours < 10){
+            hours = "0" + hours;
+        }
+        if(month < 10){
+            month = "0" + month;
+        }
+        if (day < 10){
+            day = "0" + day;
+        }
+        console.log(day + "." + month + "." + year)
+        console.log(hours + ":" + minutes)
+        let timer = document.querySelectorAll(".timer")[0];
+        setInterval(()=>{
+             let nowDate1 = new Date();
+let hours = nowDate1.getHours();
+        let minutes = nowDate1.getMinutes();
+        let seconds = nowDate1.getSeconds();
+        if(hours < 10){
+            hours = "0" + hours;
+        }
+        if(seconds < 10) {
+            seconds = "0" + hours;
+        }
+        timer.innerHTML = `${hours}:${minutes}:${seconds}`
+        },1000)
+    </script>
+</body>
+</html>
